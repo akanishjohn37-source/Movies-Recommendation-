@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Movies - Movie Recommendation System</title>
+ <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  background: #222;
+  color: white;
+  padding: 20px;
+  height: 100vh;
+  position: fixed;
+}
+
+.sidebar button {
+  display: block;
+  margin: 10px 0;
+  width: 100%;
+  padding: 10px;
+  background: #444;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: #666;
+}
+
+/* Main content */
+.main {
+  margin-left: 220px;
+  padding: 40px;
+  flex-grow: 1;
+}
+a{
+  text-decoration: none;
+}
+a button:hover{
+  font-size: 1em ;
+  color: #ffd700;
+  
+}
+
+
+.highlight-box {
+  background: #ffd700;
+  height: fit-content;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #333;
+  margin-top: 20px;
+  padding: 20px;
+}
+ </style>
+</head>
+<body>
+  <div class="sidebar">
+    <a href="/"><button>Home</button></a>
+    <!-- <a href="/search/"><button>Search Movies</button></a> -->
+  </div>
+
+  <div class="main">
+    <h2>🔍 Search for Movies</h2>
+    <form method="post">
+    {% csrf_token %}
+    <label>Search for a movie:</label>
+    <input type="text" name="query" placeholder="Type a movie name" required>
+    <button type="submit">Get Recommendations</button>
+</form>
+    <div class="highlight-box">
+      
+      <!-- {% if matched_movie %}
+    <p>Showing recommendations based on: <strong>{{ matched_movie }}</strong></p>
+    {% endif %} -->
+
+    {% if recommendations %}
+        <h3>🎯 Recommendations for "{{ selected_movie }}"</h3>
+        <ul>
+            {% for rec in recommendations %}
+                <li>{{ rec }}</li>
+            {% endfor %}
+        </ul>
+    {% elif selected_movie %}
+        <p>No Movies found based on "{{ selected_movie }}"</p>
+    {% endif %}
+
+    
+  
+    </div>
+  </div>
+</body>
+</html>

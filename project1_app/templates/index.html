@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home - Movie Recommendation System</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  background: #222;
+  color: white;
+  padding: 20px;
+  height: 100vh;
+  position: fixed;
+}
+
+a{
+  text-decoration: none;
+}
+a button:hover{
+  font-size: 1em ;
+  color: #fd7e7e;
+  
+}
+
+.sidebar button {
+  display: block;
+  margin: 10px 0;
+  width: 100%;
+  padding: 10px;
+  background: #444;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: #666;
+}
+
+/* Main content */
+.main {
+  margin-left: 220px;
+  padding: 40px;
+  flex-grow: 1;
+}
+
+.highlight-box {
+  background: #ffd700;
+  padding: 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #333;
+  margin-top: 20px;
+}
+ </style>
+</head>
+<body>
+  <div class="sidebar">
+    <a href="/"><button>Home</button></a>
+    <a href="/search/"><button>Search Movies</button></a>
+  </div>
+
+  <div class="main">
+    <h1>🎬 Movie Recommendation System</h1>
+    <p>Welcome to the homepage of your movie advisor. Explore and discover great films!</p>
+  </div>
+</body>
+</html>
